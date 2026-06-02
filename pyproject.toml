@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "universal-open3d-ml"
+version = "0.1.0"
+description = "A universal Open3D/Open3D-ML wrapper for loading, converting, training, and inference on 3D data."
+readme = "README.md"
+requires-python = ">=3.9,<3.12"
+dependencies = [
+    "numpy>=1.23",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "typing-extensions>=4.12",
+    "open3d>=0.18",
+]
+
+[project.optional-dependencies]
+torch = [
+    "torch>=2.0,<2.1",
+]
+tf = [
+    "tensorflow>=2.16",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+u3dml = "universal_open3d_ml.cli:main"
+
+[tool.uv]
+package = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

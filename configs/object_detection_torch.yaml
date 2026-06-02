@@ -1,0 +1,23 @@
+backend: torch
+
+dataset:
+  class: KITTI
+  kwargs:
+    dataset_path: ./data/KITTI
+    use_cache: true
+
+model:
+  class: PointPillars
+  kwargs:
+    name: PointPillars
+    device: cuda
+
+pipeline:
+  class: ObjectDetection
+  kwargs:
+    name: ObjectDetection
+    batch_size: 2
+    max_epoch: 80
+    learning_rate: 0.0002
+    main_log_dir: ./runs
+    device: gpu
